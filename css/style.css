@@ -88,6 +88,11 @@ h2 { margin: 0; font-size: clamp(26px, 4vw, 40px); line-height: 1.05; letter-spa
 .sub { margin: 0; color: var(--muted); font-weight: 600; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
 .card { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; transition: transform 0.25s, box-shadow 0.25s; }
+@supports (grid-template-rows: subgrid) {
+  /* Содержимое карточек — по одной линии во всех карточках: карточка занимает семь строк сетки каталога (шапка, фото, название, заметка, цена, вкус, кнопки), и строки общие для всего ряда */
+  .grid { row-gap: 0; margin-bottom: -16px; }
+  .card { display: grid; grid-row: span 7; grid-template-rows: subgrid; margin-bottom: 16px; }
+}
 @media (hover: hover) { .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); } }
 .card__top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .tag { font-size: 12px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -98,7 +103,7 @@ h2 { margin: 0; font-size: clamp(26px, 4vw, 40px); line-height: 1.05; letter-spa
 @media (hover: hover) { .card__photo:hover img { transform: scale(1.03); } }
 .photo-ph { width: 64px; height: 170px; border-radius: 18px 18px 14px 14px; background: #333; }
 .card h3 { margin: 4px 0 0; font-size: 22px; letter-spacing: -0.02em; line-height: 1.15; }
-.card__note { margin: 4px 0 10px; font-size: 14px; color: var(--muted); min-height: 2.6em; }
+.card__note { margin: 4px 0 10px; font-size: 14px; color: var(--muted); min-height: 3em; /* две строки — без поддержки subgrid карточки ряда остаются ровными */ }
 .price { font-size: 30px; font-weight: 900; letter-spacing: -0.03em; margin-bottom: 14px; }
 .card__row { display: flex; gap: 10px; margin-top: auto; }
 
@@ -150,6 +155,9 @@ h2 { margin: 0; font-size: clamp(26px, 4vw, 40px); line-height: 1.05; letter-spa
 .drawer__foot { padding: 12px 20px calc(20px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
 .line { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .line__tint { flex: none; width: 52px; height: 72px; border-radius: 14px; }
+/* слева в строке — та же картинка модели, что в карточке каталога: целиком на тёмной плашке */
+.line__img { flex: none; width: 60px; height: 60px; border-radius: 16px; background: #0b0b0b; overflow: hidden; }
+.line__img img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: lighten; }
 .line__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .line__info > span { color: var(--muted); font-size: 14px; }
 .line__row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
@@ -158,7 +166,25 @@ h2 { margin: 0; font-size: clamp(26px, 4vw, 40px); line-height: 1.05; letter-spa
 .totals div { display: flex; justify-content: space-between; }
 .totals dt, .totals dd { margin: 0; }
 .totals .totals__total { font-size: 20px; font-weight: 900; padding-top: 8px; border-top: 1px solid var(--line); }
-.form .btn { margin-top: 4px; }
+/* ---------- оформление заказа ---------- */
+.summary { margin: 2px 0 18px; padding: 14px 16px; background: var(--accent-soft); border: 1px solid #d9ec8f; border-radius: 20px; }
+.summary h3 { margin: 0 0 4px; font-size: 17px; }
+.summary__line { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #d9ec8f; }
+.summary__line > span { flex: 1; min-width: 0; }
+.summary__ctrl { display: flex; align-items: center; gap: 10px; flex: none; }
+.summary__total { display: flex; justify-content: space-between; padding-top: 12px; font-size: 18px; font-weight: 900; }
+.summary__empty { margin: 0; color: var(--muted); text-align: center; }
+.summary__more { width: 100%; margin-top: 12px; padding: 13px; border: 1.5px dashed var(--ink); border-radius: 14px; background: transparent; font-weight: 700; }
+.summary__more:hover { background: var(--surface); }
+.field .seg { margin-bottom: 10px; }
+.form__btns { display: flex; gap: 10px; margin-top: 4px; }
+.form__btns .btn { flex: 1; }
+.btn--ghost { background: var(--surface); border-color: var(--line); }
+/* телефон: intl-tel-input — флажок и код страны слева от номера, с закруглением как у поля */
+.iti { display: block; width: 100%; }
+.iti__flag-container { border-radius: 16px 0 0 16px; }
+.iti__selected-flag { border-radius: 15px 0 0 15px; }
+.iti__country-list { border-color: var(--line); border-radius: 12px; }
 .form-error { margin: 12px 0 0; font-size: 14px; color: var(--danger); text-align: center; }
 .done { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 10px; }
 .done__icon { width: 88px; height: 88px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: 44px; font-weight: 900; margin-bottom: 8px; }
