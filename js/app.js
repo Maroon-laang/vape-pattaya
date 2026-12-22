@@ -49,7 +49,7 @@
       // В карточке — полная картинка модели целиком, по нажатию она открывается крупнее
       const name = esc(fullName(m));
       const frame = m.img
-        ? `<button type="button" class="card__photo" data-full="${m.img}" aria-label="${name}"><img src="${m.cardImg || m.img}" alt="${name}" loading="lazy"></button>`
+        ? `<button type="button" class="card__photo" data-full="${m.img}" aria-label="${name}"><img src="${m.cardImg || m.img}" alt="${name} — disposable vape, ${m.puffs} puffs" loading="lazy"></button>`
         : '<div class="card__photo"><div class="photo-ph" aria-hidden="true"></div></div>';
       return `
         <article class="card" style="--tint:${m.tint}">
