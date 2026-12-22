@@ -7,7 +7,7 @@ window.VP_CATALOG = {
   models: [
     {
       id: 'marbo', brand: 'Marbo', model: '10K', puffs: '10 000', price: 1300, img: 'images/marbo.jpg', tint: '#ffdcb8',
-      note: ['Mesh coil · USB-C · 850 mAh', 'Сетчатый испаритель · USB-C · 850 мАч'],
+      note: ['3% nicotine · Mesh coil · USB-C · 850 mAh', 'Никотин 3% · сетчатый испаритель · USB-C · 850 мАч'],
       groups: [{ label: null, flavors: [
         ['Blue Ice', 'Ледяная свежесть'], ['Pink Berry', 'Розовые ягоды'], ['Matcha Latte', 'Матча латте'],
         ['Lemon Mint', 'Лимон с мятой'], ['Strawberry Kiwi', 'Клубника с киви'], ['Grape', 'Виноград'],
@@ -17,7 +17,7 @@ window.VP_CATALOG = {
     },
     {
       id: 'esko', brand: 'ESKO', model: 'BAR', puffs: '20 000', price: 1600, img: 'images/esko.jpg', tint: '#fff1a8',
-      note: null,
+      note: ['3% nicotine', 'Никотин 3%'],
       groups: [{ label: null, flavors: [
         ['Banana Ice Cream', 'Банановое мороженое'], ['Strawberry Banana', 'Клубника с бананом'], ['Double Mint', 'Двойная мята'],
         ['Blueberry Ice', 'Ледяная черника'], ['Bubblegum', 'Жвачка'], ['Pink Guava', 'Розовая гуава'],

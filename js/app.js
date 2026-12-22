@@ -21,7 +21,7 @@
     alertPhone: ['Please enter a complete phone number', 'Пожалуйста, введите полный номер телефона'],
   };
 
-  let lang = localStorage.getItem('vp_lang') || 'en';
+  const lang = document.documentElement.lang === 'ru' ? 'ru' : 'en'; // язык задаёт сама страница: / — en, /ru — ru
   let cart = JSON.parse(localStorage.getItem('vp_cart') || '[]');
   let view = 'cart';
   let drawerOpen = false;
@@ -49,7 +49,7 @@
       // В карточке — полная картинка модели целиком, по нажатию она открывается крупнее
       const name = esc(fullName(m));
       const frame = m.img
-        ? `<button type="button" class="card__photo" data-full="${m.img}" aria-label="${name}"><img src="${m.cardImg || m.img}" alt="${name} — disposable vape, ${m.puffs} puffs" loading="lazy"></button>`
+        ? `<button type="button" class="card__photo" data-full="${m.img}" aria-label="${name}"><img src="${m.cardImg || m.img}" alt="${name} — ${ru() ? 'одноразовый вейп' : 'disposable vape'}, ${m.puffs} ${T('puffs')}" loading="lazy"></button>`
         : '<div class="card__photo"><div class="photo-ph" aria-hidden="true"></div></div>';
       return `
         <article class="card" style="--tint:${m.tint}">
@@ -343,19 +343,20 @@
     document.documentElement.lang = lang;
     $$('[data-en]').forEach((el) => { el.textContent = el.dataset[lang]; });
     $$('[data-ph-en]').forEach((el) => { el.placeholder = el.dataset[lang === 'ru' ? 'phRu' : 'phEn']; });
-    $$('#lang button').forEach((b) => b.classList.toggle('is-on', b.dataset.lang === lang));
+    $$('#lang [data-lang]').forEach((b) => {
+      b.classList.toggle('is-on', b.dataset.lang === lang);
+      if (b.dataset.lang === lang) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
     const n = C.models.reduce((a, m) => a + flavorCount(m), 0);
     $('#countLine').textContent = ru() ? `${C.models.length} модели · вкусов: ${n}` : `${C.models.length} models · ${n} flavors`;
     renderProducts();
     renderCart();
     show(view);
   }
+  // переключатель — ссылки: / (EN) и /ru (RU); ссылка на текущий язык никуда не ведёт
   $('#lang').addEventListener('click', (e) => {
     const b = e.target.closest('[data-lang]');
-    if (!b || b.dataset.lang === lang) return;
-    lang = b.dataset.lang;
-    localStorage.setItem('vp_lang', lang);
-    applyLang();
+    if (b && b.dataset.lang === lang) e.preventDefault();
   });
 
   // ---------- запуск ----------
