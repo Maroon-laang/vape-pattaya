@@ -1,4 +1,4 @@
-// Vape Pattaya — каталог, корзина, оформление заказа (уходит в api/order.mjs → Telegram и база).
+// Vape Reef — каталог, корзина, оформление заказа (уходит в api/order.mjs → Telegram и база).
 (() => {
   const C = window.VP_CATALOG;
   const $ = (s, r = document) => r.querySelector(s);
